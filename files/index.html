@@ -24,7 +24,6 @@
       <ul>
         <li><a href="#inicio">Inicio</a></li>
         <li><a href="#beneficios">Beneficios</a></li>
-        <li><a href="#planes">Planes</a></li>
         <li><a href="#descarga">Turnos</a></li>
         <li><a href="#footer">Contacto</a></li>
       </ul>
@@ -58,31 +57,6 @@
         <li class="titulo fondo-secundario">Entrega en el día (según modelo)</li>
         <li class="titulo fondo-secundario">Asesoramiento antes y después del chipeo</li>
       </ul>
-    </section>
-
-    <section id="planes" class="reveal">
-      <span class="eyebrow mono">// Box Model en acción</span>
-      <h2 class="acento-secundario">Nuestros planes de chipeo</h2>
-      <p class="parrafo">Elegí el plan según tu consola. Cada tarjeta usa width, height, margin, border y padding para organizar su contenido.</p>
-      <div class="tarjetas-contenedor">
-        <article class="tarjeta">
-          <h3 class="titulo mono">PS3</h3>
-          <p class="parrafo">Chipeo clásico para instalar y jugar juegos digitales sin límites, con total estabilidad.</p>
-          <span class="tarjeta-precio acento mono">Desde $15.000</span>
-        </article>
-
-        <article class="tarjeta tarjeta-destacada">
-          <h3 class="titulo mono">PS4</h3>
-          <p class="parrafo">El plan más elegido. Incluye asesoramiento e instalación de tu catálogo digital favorito.</p>
-          <span class="tarjeta-precio acento mono">Desde $20.000</span>
-        </article>
-
-        <article class="tarjeta">
-          <h3 class="titulo mono">PS5</h3>
-          <p class="parrafo">Chipeo de última generación con garantía extendida y entrega prioritaria.</p>
-          <span class="tarjeta-precio acento mono">Desde $30.000</span>
-        </article>
-      </div>
     </section>
 
     <section id="descarga" class="reveal">
@@ -157,6 +131,7 @@
   </footer>
 
   <script>
+    // Anima cada section al entrar en pantalla (respeta prefers-reduced-motion via CSS)
     const elementosAnimables = document.querySelectorAll('.reveal');
 
     if ('IntersectionObserver' in window) {
@@ -171,6 +146,7 @@
 
       elementosAnimables.forEach((el) => observador.observe(el));
     } else {
+      // Fallback si el navegador no soporta IntersectionObserver
       elementosAnimables.forEach((el) => el.classList.add('visible'));
     }
   </script>

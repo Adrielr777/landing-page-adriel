@@ -1,5 +1,9 @@
+/* ===== IMPORTACIÓN DE FUENTES (Google Fonts) ===== */
+/* Sora: tipografía principal, para títulos y texto general */
+/* JetBrains Mono: detalles técnicos (modelos de consola, horarios, contacto) */
 @import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
+/* ===== VARIABLES DE PALETA DE COLORES ===== */
 :root {
   --color-fondo: #0a0a0e;
   --color-fondo-secundario: #131318;
@@ -13,6 +17,7 @@
   --easing: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* Respeta accesibilidad: usuarios que piden menos movimiento */
 @media (prefers-reduced-motion: reduce) {
   * {
     animation-duration: 0.01ms !important;
@@ -20,6 +25,7 @@
   }
 }
 
+/* Reset básico */
 * {
   margin: 0;
   padding: 0;
@@ -40,11 +46,13 @@ body {
   background-attachment: fixed;
 }
 
+/* Fuente monoespaciada para datos técnicos (modelos, horarios, contacto) */
 .mono {
   font-family: 'JetBrains Mono', monospace;
   letter-spacing: 0.02em;
 }
 
+/* ===== CLASES DE COLOR (pedidas por la consigna) ===== */
 .titulo {
   color: var(--color-titulo);
 }
@@ -73,6 +81,7 @@ body {
   color: var(--color-acento-secundario);
 }
 
+/* ===== ANIMACIONES BASE ===== */
 @keyframes aparecer {
   from {
     opacity: 0;
@@ -95,6 +104,7 @@ body {
   }
 }
 
+/* Elementos que se revelan con scroll (activados por JS via clase .visible) */
 .reveal {
   opacity: 0;
   transform: translateY(18px);
@@ -106,11 +116,10 @@ body {
   transform: translateY(0);
 }
 
+/* ===== HEADER ===== */
 header {
   display: flex;
-  flex-direction: row;
   flex-wrap: wrap;
-  justify-content: space-between;
   align-items: flex-start;
   gap: 20px;
   padding: 24px;
@@ -229,6 +238,7 @@ nav ul li:hover a {
   color: var(--color-titulo);
 }
 
+/* ===== MAIN ===== */
 main {
   padding: 60px 24px;
   max-width: 1100px;
@@ -269,6 +279,7 @@ section p {
   font-weight: 300;
 }
 
+/* Hero */
 #inicio {
   padding-top: 10px;
 }
@@ -279,12 +290,9 @@ section p {
 
 .cta-fila {
   display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-start;
   gap: 14px;
   margin-top: 24px;
+  flex-wrap: wrap;
 }
 
 .boton {
@@ -318,19 +326,16 @@ section p {
   transform: translateY(-2px);
 }
 
+/* Beneficios */
 #beneficios ul {
   list-style: none;
-  display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-  align-items: stretch;
-  justify-content: flex-start;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 14px;
   max-width: none;
 }
 
 #beneficios ul li {
-  flex: 1 1 260px;
   border: 1px solid var(--color-borde);
   border-radius: 10px;
   padding: 18px 20px;
@@ -357,74 +362,10 @@ section p {
   transform: translateY(-3px);
 }
 
-.tarjetas-contenedor {
-  display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: flex-start;
-  gap: 24px;
-}
-
-.tarjeta {
-  width: 260px;               
-  height: 240px;              
-  margin: 0;                  
-  border: 1px solid var(--color-borde); 
-  border-radius: 12px;
-  padding: 24px;               
-  background-color: var(--color-fondo-tarjeta);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  transition: border-color 0.25s ease, transform 0.25s ease;
-  box-sizing: border-box; 
-}
-
-.tarjeta:hover {
-  border-color: var(--color-acento-secundario);
-  transform: translateY(-4px);
-}
-
-.tarjeta-destacada {
-  margin-top: -12px;           
-  border: 2px solid var(--color-acento); 
-  height: 264px;                
-}
-
-.tarjeta h3 {
-  font-size: 1.3rem;
-  margin-bottom: 10px;
-}
-
-.tarjeta p {
-  font-size: 0.9rem;
-  line-height: 1.5;
-  max-width: none;
-  margin-bottom: 0;
-}
-
-.tarjeta-precio {
-  font-size: 1rem;
-  font-weight: 600;
-}
-
-@media (max-width: 700px) {
-  .tarjeta {
-    width: 100%;
-    height: auto;
-  }
-  .tarjeta-destacada {
-    margin-top: 0;
-    height: auto;
-  }
-}
-
+/* Reservá tu turno */
 #descarga form {
   display: flex;
   flex-direction: column;
-  justify-content: flex-start;
-  align-items: stretch;
   gap: 12px;
   margin-top: 20px;
   max-width: 380px;
@@ -452,6 +393,7 @@ section p {
   accent-color: var(--color-acento);
 }
 
+/* Ubicación */
 #ubicacion iframe {
   max-width: 100%;
   border-radius: 10px;
@@ -459,12 +401,10 @@ section p {
   filter: grayscale(0.3) invert(0.92) contrast(0.9);
 }
 
+/* ===== FOOTER ===== */
 footer {
   display: flex;
-  flex-direction: row;
   flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: flex-start;
   gap: 30px;
   background-color: var(--color-fondo-secundario);
   padding: 40px 24px;
@@ -511,6 +451,7 @@ footer {
   accent-color: var(--color-acento);
 }
 
+/* Responsive */
 @media (max-width: 700px) {
   header {
     flex-direction: column;
@@ -523,18 +464,5 @@ footer {
   }
   section {
     margin-bottom: 50px;
-  }
-}
-
-@media (max-width: 480px) {
-  .cta-fila {
-    flex-direction: column;
-    align-items: stretch;
-  }
-  .boton {
-    text-align: center;
-  }
-  footer {
-    flex-direction: column;
   }
 }
