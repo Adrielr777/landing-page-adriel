@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChipeoYa! - Chipeo de PS3, PS4 y PS5</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+  <header>
+    <div class="logo fondo-secundario">
+      <p class="titulo">ChipeoYa!</p>
+    </div>
+
+    <div class="imagen-principal">
+      <img src="img/placeholder-banner.png" alt="Banner promocional de chipeo de consolas PS3, PS4 y PS5">
+    </div>
+
+    <nav>
+      <p class="menu-titulo">Menú</p>
+      <ul>
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#beneficios">Beneficios</a></li>
+        <li><a href="#descarga">Turnos</a></li>
+        <li><a href="#footer">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <section id="inicio" class="reveal">
+      <span class="eyebrow mono">// Servicio técnico de consolas</span>
+      <h1 class="titulo">Chipeamos tu consola</h1>
+      <p class="parrafo">
+        Traé tu PS3, PS4 o PS5 y dejala lista para jugar con todo su potencial.
+        Trabajamos con métodos seguros y probados para que tu consola funcione
+        como el primer día, pero con muchas más posibilidades.
+      </p>
+      <div class="cta-fila">
+        <a href="#descarga" class="boton boton-primario">Reservar turno</a>
+        <a href="#beneficios" class="boton boton-secundario">Ver beneficios</a>
+      </div>
+    </section>
+
+    <section id="beneficios" class="reveal">
+      <span class="eyebrow mono">// Lo que incluye</span>
+      <h2 class="acento-secundario">Beneficios</h2>
+      <ul>
+        <li class="titulo fondo-secundario">Chipeo de <span class="mono">PS3</span>, <span class="mono">PS4</span> y <span class="mono">PS5</span></li>
+        <li class="titulo fondo-secundario">Instalación de juegos digitales sin límite</li>
+        <li class="titulo fondo-secundario">Garantía sobre el trabajo realizado</li>
+        <li class="titulo fondo-secundario">Atención personalizada</li>
+        <li class="titulo fondo-secundario">Entrega en el día (según modelo)</li>
+        <li class="titulo fondo-secundario">Asesoramiento antes y después del chipeo</li>
+      </ul>
+    </section>
+
+    <section id="descarga" class="reveal">
+      <span class="eyebrow mono">// Coordinar entrega</span>
+      <h2 class="acento-secundario">Reservá tu turno</h2>
+      <p class="parrafo">Dejanos tus datos y nos pondremos en contacto para coordinar la entrega de tu consola.</p>
+      <form>
+        <label class="titulo fondo-secundario">
+          <input type="checkbox" name="ps4">
+          Tengo una <span class="mono">PS4</span>
+        </label>
+        <label class="titulo fondo-secundario">
+          <input type="checkbox" name="ps5">
+          Tengo una <span class="mono">PS5</span>
+        </label>
+      </form>
+    </section>
+
+    <section id="ubicacion" class="reveal">
+      <span class="eyebrow mono">// Encontranos</span>
+      <h2 class="acento-secundario">¿Dónde estamos?</h2>
+      <p class="parrafo">Visitanos en nuestro local o coordiná un envío.</p>
+      <iframe
+        src="https://www.openstreetmap.org/export/embed.html"
+        width="600"
+        height="350"
+        style="border:0;"
+        loading="lazy"
+        title="Mapa de ubicación del local">
+      </iframe>
+    </section>
+
+  </main>
+
+  <footer id="footer">
+    <section class="footer-bloque">
+      <h3 class="acento">ChipeoYa!</h3>
+      <p class="parrafo">Especialistas en chipeo de consolas.</p>
+    </section>
+
+    <section class="footer-bloque">
+      <h3 class="acento">Horarios</h3>
+      <p class="parrafo mono">Lun a vie</p>
+      <p class="parrafo mono">9:00 - 18:00</p>
+    </section>
+
+    <section class="footer-bloque">
+      <h3 class="acento">Servicios</h3>
+      <ul>
+        <li class="parrafo mono">PS3</li>
+        <li class="parrafo mono">PS4</li>
+        <li class="parrafo mono">PS5</li>
+      </ul>
+    </section>
+
+    <section class="footer-bloque checkboxes">
+      <label class="parrafo">
+        <input type="checkbox">
+        Acepto recibir novedades
+      </label>
+      <label class="parrafo">
+        <input type="checkbox">
+        Acepto términos y condiciones
+      </label>
+    </section>
+
+    <section class="footer-bloque">
+      <h3 class="acento">Contacto</h3>
+      <p class="parrafo mono">info@chipeoya.com</p>
+      <p class="parrafo mono">+54 9 11 0000-0000</p>
+    </section>
+  </footer>
+
+  <script>
+    // Anima cada section al entrar en pantalla (respeta prefers-reduced-motion via CSS)
+    const elementosAnimables = document.querySelectorAll('.reveal');
+
+    if ('IntersectionObserver' in window) {
+      const observador = new IntersectionObserver((entradas) => {
+        entradas.forEach((entrada) => {
+          if (entrada.isIntersecting) {
+            entrada.target.classList.add('visible');
+            observador.unobserve(entrada.target);
+          }
+        });
+      }, { threshold: 0.15 });
+
+      elementosAnimables.forEach((el) => observador.observe(el));
+    } else {
+      // Fallback si el navegador no soporta IntersectionObserver
+      elementosAnimables.forEach((el) => el.classList.add('visible'));
+    }
+  </script>
+</body>
+</html>
